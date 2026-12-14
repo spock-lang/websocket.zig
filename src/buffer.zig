@@ -82,6 +82,8 @@ pub const Writer = struct {
 
             if (self.pooled) {
                 self.provider.pool.release(buf);
+            } else {
+                allocator.free(buf);
             }
 
             self.buf = new_buffer;
