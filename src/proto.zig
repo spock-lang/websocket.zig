@@ -300,7 +300,8 @@ pub const Reader = struct {
             // FIN, RSV1, RSV2, RSV3, OP,OP,OP,OP
             // RSV2 and RSV3 should never be set, and RSV1 should not be set
             // when compression is disabled
-            const rsv_bits: u8 = if (self.allow_compressed == false or is_continuation) 112 else 48;
+            const is_control = !is_continuation and (message_type == .ping or message_type == .close or message_type == .pong);
+            const rsv_bits: u8 = if (self.allow_compressed == false or is_continuation or is_control) 112 else 48;
             if (byte1 & rsv_bits != 0) {
                 return error.ReservedFlags;
             }
